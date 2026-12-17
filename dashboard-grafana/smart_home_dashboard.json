@@ -1,0 +1,1155 @@
+{
+    "version":  1,
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-15m"
+             },
+    "uid":  "smart-home-4room-iot",
+    "title":  "Smart Home 4-Room IoT Monitoring",
+    "__inputs":  [
+                     {
+                         "pluginId":  "influxdb",
+                         "name":  "DS_INFLUXDB",
+                         "description":  "Select SmartHome-InFluxdb",
+                         "type":  "datasource",
+                         "label":  "InfluxDB",
+                         "pluginName":  "InfluxDB"
+                     }
+                 ],
+    "refresh":  "5s",
+    "schemaVersion":  39,
+    "panels":  [
+                   {
+                       "id":  1,
+                       "collapsed":  false,
+                       "panels":  [
+
+                                  ],
+                       "type":  "row",
+                       "title":  "Temperature (Â°C)",
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  24,
+                                       "h":  1,
+                                       "x":  0
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "orange"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  35,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "min":  15,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  45,
+                                                            "unit":  "celsius"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  2,
+                       "gridPos":  {
+                                       "y":  1,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Kitchen - Temperature (Â°C)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"kitchen\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"temperature\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "orange"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  35,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "min":  15,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  45,
+                                                            "unit":  "celsius"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  3,
+                       "gridPos":  {
+                                       "y":  1,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  6
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bedroom - Temperature (Â°C)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bedroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"temperature\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "orange"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  35,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "min":  15,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  45,
+                                                            "unit":  "celsius"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  4,
+                       "gridPos":  {
+                                       "y":  1,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  12
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bathroom - Temperature (Â°C)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bathroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"temperature\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "thresholds":  {
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "value":  null,
+                                                                                                 "color":  "green"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  30,
+                                                                                                 "color":  "orange"
+                                                                                             },
+                                                                                             {
+                                                                                                 "value":  35,
+                                                                                                 "color":  "red"
+                                                                                             }
+                                                                                         ],
+                                                                               "mode":  "absolute"
+                                                                           },
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "min":  15,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  45,
+                                                            "unit":  "celsius"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  5,
+                       "gridPos":  {
+                                       "y":  1,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  18
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Living Room - Temperature (Â°C)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"living_room\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"temperature\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "id":  6,
+                       "collapsed":  false,
+                       "panels":  [
+
+                                  ],
+                       "type":  "row",
+                       "title":  "Humidity (%)",
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  24,
+                                       "h":  1,
+                                       "x":  0
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "fixedColor":  "semi-dark-blue",
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "min":  20,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  100,
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  7,
+                       "gridPos":  {
+                                       "y":  9,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Kitchen - Humidity (%)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"kitchen\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"humidity\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "fixedColor":  "semi-dark-blue",
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "min":  20,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  100,
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  8,
+                       "gridPos":  {
+                                       "y":  9,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  6
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bedroom - Humidity (%)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bedroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"humidity\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "fixedColor":  "semi-dark-blue",
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "min":  20,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  100,
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  9,
+                       "gridPos":  {
+                                       "y":  9,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  12
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bathroom - Humidity (%)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bathroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"humidity\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "color":  {
+                                                                          "fixedColor":  "semi-dark-blue",
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "min":  20,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "fillOpacity":  18,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "auto",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  100,
+                                                            "unit":  "percent"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  10,
+                       "gridPos":  {
+                                       "y":  9,
+                                       "w":  6,
+                                       "h":  7,
+                                       "x":  18
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Living Room - Humidity (%)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"living_room\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"humidity\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "id":  11,
+                       "collapsed":  false,
+                       "panels":  [
+
+                                  ],
+                       "type":  "row",
+                       "title":  "Motion State (1 = Detected, 0 = None)",
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  24,
+                                       "h":  1,
+                                       "x":  0
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Detected (1)",
+                                                                                                           "color":  "red"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Not Detected (0)",
+                                                                                                           "color":  "blue"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  12,
+                       "gridPos":  {
+                                       "y":  17,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Kitchen - Motion State (1 = Detected, 0 = None)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"kitchen\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"motion\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Detected (1)",
+                                                                                                           "color":  "red"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Not Detected (0)",
+                                                                                                           "color":  "blue"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  13,
+                       "gridPos":  {
+                                       "y":  17,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  6
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bedroom - Motion State (1 = Detected, 0 = None)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bedroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"motion\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Detected (1)",
+                                                                                                           "color":  "red"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Not Detected (0)",
+                                                                                                           "color":  "blue"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  14,
+                       "gridPos":  {
+                                       "y":  17,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  12
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bathroom - Motion State (1 = Detected, 0 = None)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bathroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"motion\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Detected (1)",
+                                                                                                           "color":  "red"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Not Detected (0)",
+                                                                                                           "color":  "blue"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  15,
+                       "gridPos":  {
+                                       "y":  17,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  18
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Living Room - Motion State (1 = Detected, 0 = None)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"living_room\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"motion\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "id":  16,
+                       "collapsed":  false,
+                       "panels":  [
+
+                                  ],
+                       "type":  "row",
+                       "title":  "Light State (1 = Bright, 0 = Dark)",
+                       "gridPos":  {
+                                       "y":  23,
+                                       "w":  24,
+                                       "h":  1,
+                                       "x":  0
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Bright (1)",
+                                                                                                           "color":  "yellow"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Dark (0)",
+                                                                                                           "color":  "purple"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  17,
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  0
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Kitchen - Light State (1 = Bright, 0 = Dark)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"kitchen\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"light\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Bright (1)",
+                                                                                                           "color":  "yellow"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Dark (0)",
+                                                                                                           "color":  "purple"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  18,
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  6
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bedroom - Light State (1 = Bright, 0 = Dark)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bedroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"light\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Bright (1)",
+                                                                                                           "color":  "yellow"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Dark (0)",
+                                                                                                           "color":  "purple"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  19,
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  12
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Bathroom - Light State (1 = Bright, 0 = Dark)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"bathroom\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"light\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "1":  {
+                                                                                                           "text":  "Bright (1)",
+                                                                                                           "color":  "yellow"
+                                                                                                       },
+                                                                                                 "0":  {
+                                                                                                           "text":  "Dark (0)",
+                                                                                                           "color":  "purple"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
+                                                            "displayName":  "${__field.labels.room}",
+                                                            "decimals":  0,
+                                                            "min":  0,
+                                                            "custom":  {
+                                                                           "spanNulls":  false,
+                                                                           "gradientMode":  "opacity",
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "fillOpacity":  25,
+                                                                           "lineWidth":  2,
+                                                                           "drawStyle":  "line",
+                                                                           "showPoints":  "never",
+                                                                           "pointSize":  5
+                                                                       },
+                                                            "max":  1,
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  20,
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  6,
+                                       "h":  6,
+                                       "x":  18
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "${DS_INFLUXDB}"
+                                      },
+                       "title":  "Living Room - Light State (1 = Bright, 0 = Dark)",
+                       "targets":  [
+                                       {
+                                           "refId":  "A",
+                                           "query":  "from(bucket: \"smart_home_bucket\")\r\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\r\n  |\u003e filter(fn: (r) =\u003e r[\"_measurement\"] == \"smart_home\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"room\"] == \"living_room\")\r\n  |\u003e filter(fn: (r) =\u003e r[\"_field\"] == \"light\")\r\n  |\u003e keep(columns: [\"_time\", \"_value\", \"room\"])"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "showLegend":  true,
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "sort":  "none",
+                                                       "mode":  "single"
+                                                   }
+                                   }
+                   }
+               ]
+}

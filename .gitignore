@@ -1,0 +1,15 @@
+# PlatformIO & ESP-IDF build artifacts
+.pio/
+build/
+managed_components/
+sdkconfig.old
+sdkconfig.esp32dev
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local credentials
+**/src/secrets.h
+**/src/config.h
