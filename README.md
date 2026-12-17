@@ -92,8 +92,6 @@ flowchart LR
 
 > **Electrical Safety:** Never power the SG90 servo from the ESP32 `3V3` pin or feed unverified 5 V logic directly into ESP32 GPIO pins. Power the SG90 from `VIN` (5 V) on a direct laptop USB port or external 5 V supply sharing a common `GND`.
 
-*Per-node wiring diagrams:* Add schematics under `docs/wiring/` and link them here (`bathroom_wiring.png`, `bedroom_wiring.png`, `kitchen_wiring.png`, `living_room_wiring.png`).
-
 ---
 
 ## FreeRTOS Architecture
@@ -112,7 +110,7 @@ Each node uses native **ESP-IDF (`app_main`)** with FreeRTOS tasks isolating sen
 
 * **Broker:** Railway-hosted **Eclipse Mosquitto** (authenticated TCP proxy; configure host, port, username, and password locally—never commit live credentials).
 * **MQTT Client:** `espressif/mqtt` (`1.2.0`)
-* **Ingestion Backend:** Mosquitto → **Telegraf** → **InfluxDB 2.7** (`smart_home_bucket`, retention: `<fill retention policy>`)
+* **Ingestion Backend:** Mosquitto → **Telegraf** → **InfluxDB 2.7** 
 
 ### Topics
 
