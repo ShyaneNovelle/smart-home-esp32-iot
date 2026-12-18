@@ -249,8 +249,8 @@ Run both static analysis across all four live firmware files and the universal n
 ## Demonstration & Evidence
 
 * **Acceptance Test Report:** [`testing/`](./testing/)
-* **Demo Video Link:** `<>`
-* **Hardware Photos & Dashboard Screenshots:** `<>`
+* **Demo Video Link:** `<https://drive.google.com/file/d/15GfKIp4RUKH8GDxuY8d7yKcDxwUtM4fm/view?usp=sharing>`
+* **Hardware Photos:** `<>`
 
 ---
 
