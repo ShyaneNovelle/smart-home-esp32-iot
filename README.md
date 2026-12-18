@@ -9,6 +9,18 @@
 ![Static Analysis](https://img.shields.io/badge/cppcheck-6%2F6%20Files%20Clean-2EA043)
 ![Unit Tests](https://img.shields.io/badge/Unity%202.6.1-6%2F6%20Passed-2EA043)
 
+
+**Authors:**  
+Shyane Novelle R. Canayan  
+Miche Louie B. Acompañado  
+Emmery Mendoza  
+
+**Program:** BS Computer Applications — Mindanao State University – Iligan Institute of Technology (MSU-IIT)  
+**Course:** BCA152 – Microcontrollers  
+**Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+---
+
 A **four-node distributed Internet of Things (IoT) smart home monitoring and remote-control system** built with **native ESP-IDF**, **FreeRTOS**, and **PlatformIO** (no Arduino framework). Four independent ESP32 boards monitor room-level temperature, humidity, motion, light, and Wi-Fi signal strength (`rssi`), streaming timestamped records to **InfluxDB 2.7** and **Grafana**, while the Living Room node adds **bidirectional MQTT actuator control** driving an SG90 servo motor.
 
 Developed as **Project No. 3** for **BCA152 — Microcontrollers** at **Mindanao State University – Iligan Institute of Technology (MSU-IIT)**.
