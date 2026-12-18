@@ -1,3 +1,6 @@
+<div align="center">
+
+
 # Smart Home ESP32 IoT System (`smart-home-esp32-iot`)
 
 ![Platform](https://img.shields.io/badge/Platform-ESP32%20DevKit%20(x4)-E7352C?logo=espressif&logoColor=white)
@@ -8,7 +11,9 @@
 ![Dashboard](https://img.shields.io/badge/Dashboard-Grafana-F46800?logo=grafana&logoColor=white)
 ![Static Analysis](https://img.shields.io/badge/cppcheck-6%2F6%20Files%20Clean-2EA043)
 ![Unit Tests](https://img.shields.io/badge/Unity%202.6.1-6%2F6%20Passed-2EA043)
+</div>
 
+<br>
 
 **Authors:**  
 Shyane Novelle R. Canayan  
