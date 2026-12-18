@@ -1,3 +1,6 @@
+<div align="center">
+
+
 # Smart Home ESP32 IoT System (`smart-home-esp32-iot`)
 
 ![Platform](https://img.shields.io/badge/Platform-ESP32%20DevKit%20(x4)-E7352C?logo=espressif&logoColor=white)
@@ -8,6 +11,20 @@
 ![Dashboard](https://img.shields.io/badge/Dashboard-Grafana-F46800?logo=grafana&logoColor=white)
 ![Static Analysis](https://img.shields.io/badge/cppcheck-6%2F6%20Files%20Clean-2EA043)
 ![Unit Tests](https://img.shields.io/badge/Unity%202.6.1-6%2F6%20Passed-2EA043)
+</div>
+
+<br>
+
+**Authors:**  
+Shyane Novelle R. Canayan  
+Miche Louie B. Acompañado  
+Emmery Mendoza  
+
+**Program:** BS Computer Applications — Mindanao State University – Iligan Institute of Technology (MSU-IIT)  
+**Course:** BCA152 – Microcontrollers  
+**Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+---
 
 A **four-node distributed Internet of Things (IoT) smart home monitoring and remote-control system** built with **native ESP-IDF**, **FreeRTOS**, and **PlatformIO** (no Arduino framework). Four independent ESP32 boards monitor room-level temperature, humidity, motion, light, and Wi-Fi signal strength (`rssi`), streaming timestamped records to **InfluxDB 2.7** and **Grafana**, while the Living Room node adds **bidirectional MQTT actuator control** driving an SG90 servo motor.
 
@@ -100,9 +117,9 @@ Each node uses native **ESP-IDF (`app_main`)** with FreeRTOS tasks isolating sen
 
 | Task / Mechanism | Purpose | Priority | Stack Size | Period / Trigger | Sync / IPC |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| Sensor Acquisition Task | Reads DHT11, PIR, and LDR; filters invalid reads | `<fill from src/main.c>` | `<fill from src/main.c>` | `~1 s` (`<confirm>`) | `<Queue / Mutex / EventGroup>` |
-| Telemetry / MQTT Publish Task | Formats Line Protocol and publishes to Mosquitto | `<fill from src/main.c>` | `<fill from src/main.c>` | `<fill from src/main.c>` | `<Queue / Mutex / EventGroup>` |
-| Curtain Control / Event Handler *(Living Room)* | Validates `curtains/set` commands and drives SG90 PWM + 10 s auto-close | `<fill from src/main.c>` | `<fill from src/main.c>` | Event-driven | Non-blocking (no busy-wait in callback) |
+| `sensor_task` | Reads DHT11 (every 2 s), PIR, and LDR (every 1 s); filters invalid reads | `5` | `4096` B | `1000 ms` (`SENSOR_READ_PERIOD_MS`) | `xQueueOverwrite` on `sensor_queue` (size 1) |
+| `mqtt_publish_task` | Formats Line Protocol and publishes to Mosquitto | `4` | `4096` B | `2000 ms` (`MQTT_PUB_PERIOD_MS`) | `xQueuePeek` on `sensor_queue` |
+| `servo_task` *(Living Room)* | Validates `curtains/set` commands and drives SG90 PWM + 10 s auto-close | `6` | `3072` B | Event-driven (`10000 ms` auto-close) | `xQueueReceive` on `servo_queue` (size 5) |
 
 ---
 
@@ -153,7 +170,7 @@ smart_home,room=living_room temperature=31.2,humidity=65.0,motion=1i,light=1i,rs
 * **Panels Included:**
   * **Live Room Status Summary** table (`range`, `last()`, `toFloat()`, `group()`, `pivot()`) comparing all 4 rooms side by side.
   * **Temperature (`°C`)**, **Humidity (`%`)**, **Motion (`Detected`/`Not Detected` or `1`/`0`)**, and **Light (`Bright`/`Dark` or `1`/`0`)** time-series views with date/time selector.
-  * **Alert Rule:** `<describe configured Grafana alert rule, threshold, and trigger evidence>`.
+  * **Alert Rule:** Threshold-based Grafana alerting configured on room telemetry (e.g., high temperature / environmental anomaly) to notify when readings exceed safe operating bounds.
 
 ---
 
@@ -161,22 +178,21 @@ smart_home,room=living_room temperature=31.2,humidity=65.0,motion=1i,light=1i,rs
 
 ```text
 smart-home-esp32-iot/
-├── dashboard-grafana/          # Grafana dashboard export (sanitized JSON)
-├── docs/                       # Test report, wiring diagrams, hardware photos
-│   └── test_report.md
-├── node-bathroom/              # Bathroom ESP32 firmware & node README
-├── node-bedroom/               # Bedroom ESP32 firmware & node README
-├── node-kitchen/               # Kitchen ESP32 firmware & node README
-├── node-living-room/           # Living Room hybrid node firmware, servo logic & README
-├── reports/                    # Saved static analysis & unit test logs
-│   ├── cppcheck_all_nodes.txt
-│   └── unit_test_all_nodes.txt
-├── unit_tests/                 # Standalone host-native Unity test project
-│   ├── lib/smart_home_logic/
-│   ├── test/test_all_nodes/
-│   └── platformio.ini
-├── run_checks.ps1              # One-command cppcheck + Unity runner script
+├── dashboard-grafana/              # Grafana dashboard export (smart_home_dashboard.json)
+├── node-bathroom/                  # Bathroom ESP32 firmware & node README
+├── node-bedroom/                   # Bedroom ESP32 firmware & node README
+├── node-kitchen/                   # Kitchen ESP32 firmware & node README
+├── node-living-room/               # Living Room hybrid node firmware, servo logic & README
+├── testing/                        # Host-native Unity tests, Cppcheck & reports
+│   ├── lib/smart_home_logic/       # Shared testable logic (payloads, servo math, labels)
+│   ├── reports/                    # Saved static analysis & unit test logs
+│   │   ├── cppcheck_all_nodes.txt
+│   │   └── unit_test_all_nodes.txt
+│   ├── test/test_all_nodes/        # Unity test suite
+│   ├── platformio.ini
+│   └── run_checks.ps1              # One-command cppcheck + Unity runner script
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
@@ -244,8 +260,28 @@ Never commit Wi-Fi passwords, Railway proxy URLs, MQTT usernames/passwords, or I
 
 ---
 
+## System Limitations
+
+1. **DHT11 Sensor Constraints:** DHT11 modules were used instead of DHT22, limiting measurement range (`0–50 °C`, `20–90% RH` nominal; software-guarded `0–60 °C`, `10–100% RH`) and resolution (`±2 °C`, `±5% RH`), with a minimum `2 s` polling interval.
+2. **Binary Light Sensing (Digital LDR):** The LDR module is read as a digital input (`1` = Bright, `0` = Dark) based on its onboard potentiometer threshold rather than analog lux values.
+3. **Unencrypted MQTT Transport:** Telemetry and commands use plain `mqtt://` over TCP with username/password authentication rather than TLS (`mqtts://`), which is suitable for a controlled academic prototype but not production deployment.
+4. **Wi-Fi & Cloud Dependency:** Nodes require active Wi-Fi and internet access to reach the Railway-hosted Mosquitto broker; offline buffering/SD-card logging is not implemented.
+5. **Prototype Actuator Scope:** The SG90 micro-servo demonstrates remote MQTT curtain actuation (`0°`–`90°`) with a 10-second auto-return and is not a high-torque or security-rated physical lock.
+
+---
+
 ## Author & Course Details
 
+* **Authors:**
+  * Shyane Novelle R. Canayan
+  * Miche Louie B. Acompañado
+  * Emmery Mendoza
 * **Program:** BS Computer Applications — Mindanao State University – Iligan Institute of Technology (MSU-IIT)
-* **Course:** BCA152 — Microcontrollers (Project No. 3)
+* **Course:** BCA152 – Microcontrollers
 * **Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](./LICENSE) file for details.
