@@ -250,7 +250,7 @@ Run both static analysis across all four live firmware files and the universal n
 
 * **Acceptance Test Report:** [`testing/`](./testing/)
 * **Demo Video Link:** https://drive.google.com/file/d/15GfKIp4RUKH8GDxuY8d7yKcDxwUtM4fm/view?usp=sharing
-* **Hardware Photos:** `<>`
+* **Documentation:** [photos/documentation](photos)
 
 ---
 
@@ -270,17 +270,6 @@ Never commit Wi-Fi passwords, Railway proxy URLs, MQTT usernames/passwords, or I
 
 ---
 
-## Author & Course Details
-
-* **Authors:**
-  * Shyane Novelle R. Canayan
-  * Miche Louie B. Acompañado
-  * Emmery Mendoza
-* **Program:** BS Computer Applications — Mindanao State University – Iligan Institute of Technology (MSU-IIT)
-* **Course:** BCA152 – Microcontrollers
-* **Instructor:** Asst. Prof. Paul Rodolf P. Castor, M.Sc.
-
----
 
 ## License
 
